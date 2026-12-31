@@ -1,0 +1,8 @@
+{% for label, flashes in app.flashes %}
+    {% for flash in flashes %}
+        <div class="alert alert-{{ label }} alert-dismissible fade show mt-4 mb-0" role="{{ label == 'danger' ? 'alert' : 'status' }}">
+            {{ flash }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    {% endfor %}
+{% endfor %}

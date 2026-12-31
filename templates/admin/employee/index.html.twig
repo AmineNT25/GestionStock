@@ -3,39 +3,44 @@
 {% block title %}Employés - Gestion de Stock{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Employés</h2>
-        <a href="{{ path('admin_employee_new') }}" class="btn btn-success">Nouvel employé</a>
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Employés</h1>
+            <p class="page-lead">{{ employees|length }} {{ employees|length > 1 ? 'comptes' : 'compte' }}</p>
+        </div>
+        <div class="page-actions">
+            <a href="{{ path('admin_employee_new') }}" class="btn btn-primary">Ajouter un employé</a>
+        </div>
     </div>
 
     <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle">
-            <thead class="table-light">
+        <table class="table table-hover align-middle stock-table">
+            <thead>
                 <tr>
-                    <th>Nom</th>
-                    <th>Email</th>
-                    <th>Rôle</th>
-                    <th>Créé le</th>
-                    <th class="text-end">Actions</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Rôle</th>
+                    <th scope="col">Créé le</th>
+                    <th scope="col" class="text-end"><span class="visually-hidden">Actions</span></th>
                 </tr>
             </thead>
             <tbody>
                 {% for employee in employees %}
                     {% set is_me = employee.id == app.user.id %}
                     <tr>
-                        <td>{{ employee.fullName }}{% if is_me %} <span class="badge bg-secondary">vous</span>{% endif %}</td>
+                        <td class="ref">{{ employee.fullName }}{% if is_me %}<span class="you">(vous)</span>{% endif %}</td>
                         <td>{{ employee.email }}</td>
                         <td>
                             {% if employee.admin %}
-                                <span class="badge bg-primary">Administrateur</span>
+                                <span class="role role-admin">Administrateur</span>
                             {% else %}
-                                <span class="badge bg-light text-dark">Employé</span>
+                                <span class="role">Employé</span>
                             {% endif %}
                         </td>
-                        <td>{{ employee.createdAt|date('d/m/Y') }}</td>
-                        <td class="text-end">
-                            <a href="{{ path('admin_employee_edit', { id: employee.id }) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
-                            <form action="{{ path('admin_employee_delete', { id: employee.id }) }}" method="POST" style="display:inline">
+                        <td class="num">{{ employee.createdAt|date('d/m/Y') }}</td>
+                        <td class="actions">
+                            <a href="{{ path('admin_employee_edit', { id: employee.id }) }}" class="btn btn-sm btn-quiet">Modifier</a>
+                            <form action="{{ path('admin_employee_delete', { id: employee.id }) }}" method="POST" class="d-inline">
                                 <input type="hidden" name="token" value="{{ csrf_token('delete_employee' ~ employee.id) }}">
                                 <button type="submit" class="btn btn-sm btn-outline-danger"
                                         {% if is_me %}disabled title="Vous ne pouvez pas supprimer votre propre compte."{% endif %}

@@ -3,10 +3,14 @@
 {% block title %}Nouvel employé - Gestion de Stock{% endblock %}
 
 {% block body %}
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <h2 class="mb-4">Nouvel employé</h2>
-            {{ include('admin/employee/_form.html.twig') }}
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Nouvel employé</h1>
+            <p class="page-lead">L'employé se connectera avec cet email et ce mot de passe.</p>
         </div>
+    </div>
+
+    <div class="panel panel-narrow">
+        {{ include('admin/employee/_form.html.twig') }}
     </div>
 {% endblock %}

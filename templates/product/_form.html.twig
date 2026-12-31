@@ -1,0 +1,17 @@
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+    {{ form_errors(form) }}
+    <div class="row">
+        <div class="col-md-7">{{ form_row(form.name) }}</div>
+        <div class="col-md-5">{{ form_row(form.reference) }}</div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6 col-md-4">{{ form_row(form.quantity) }}</div>
+        <div class="col-sm-6 col-md-4">{{ form_row(form.price) }}</div>
+    </div>
+    {{ form_row(form.description) }}
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+        <a href="{{ cancel_path }}" class="btn btn-outline-dark">Annuler</a>
+    </div>
+{{ form_end(form) }}

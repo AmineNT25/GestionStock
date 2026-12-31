@@ -1,0 +1,8 @@
+{# Stock level: red only when it needs attention (5 or fewer), underlined when getting low (15 or fewer). #}
+{% if quantity <= 5 %}
+    <span class="qty qty-low">{{ quantity }}</span>{% if with_note|default(false) %}<span class="qty-note">stock bas</span>{% endif %}
+{% elseif quantity <= 15 %}
+    <span class="qty qty-watch">{{ quantity }}</span>{% if with_note|default(false) %}<span class="qty-note">à surveiller</span>{% endif %}
+{% else %}
+    <span class="qty">{{ quantity }}</span>
+{% endif %}

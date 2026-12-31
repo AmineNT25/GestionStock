@@ -4,45 +4,47 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}Gestion de Stock{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23007bff' rx='24'/%3E%3Cpath d='M40 40h48v48H40z' fill='white'/%3E%3C/svg%3E">
-        <!-- Bootstrap 5 CSS (CDN) -->
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23000000'/%3E%3Crect x='44' y='24' width='40' height='80' fill='%23FF0000'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="{{ asset('css/app.css') }}" rel="stylesheet">
         {% block stylesheets %}{% endblock %}
     </head>
     <body>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
-            <div class="container">
-                <a class="navbar-brand" href="{{ path('home') }}">Gestion de Stock</a>
-                {% if app.user %}
-                    <div class="ms-auto d-flex flex-wrap gap-3 align-items-center text-white">
-                        <a class="nav-link" href="{{ path('product_index') }}">Produits</a>
-                        <a class="nav-link" href="{{ path('product_new') }}">Nouveau produit</a>
-                        {% if is_granted('ROLE_ADMIN') %}
-                            <a class="nav-link" href="{{ path('admin_dashboard') }}">Tableau de bord</a>
-                            <a class="nav-link" href="{{ path('admin_employee_index') }}">Employés</a>
-                        {% endif %}
-                        <span class="vr d-none d-md-inline"></span>
-                        <span class="small">{{ app.user.fullName }}</span>
-                        <a class="btn btn-sm btn-outline-light" href="{{ path('app_logout') }}">Déconnexion</a>
-                    </div>
-                {% endif %}
-            </div>
-        </nav>
+        {% block page %}
+            {% set route = app.request.attributes.get('_route') %}
+            <header class="topbar">
+                <div class="container">
+                    <a class="brand" href="{{ path('home') }}"><span class="brand-mark" aria-hidden="true"></span>Gestion de Stock</a>
 
-        <div class="container">
-            {% for label, flashes in app.flashes %}
-                {% for flash in flashes %}
-                    <div class="alert alert-{{ label }} alert-dismissible fade show">
-                        {{ flash }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endfor %}
+                    {% if app.user %}
+                        <nav class="topnav" aria-label="Navigation principale">
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a href="{{ path('admin_dashboard') }}" class="{{ route == 'admin_dashboard' ? 'is-active' }}">Tableau de bord</a>
+                            {% endif %}
+                            <a href="{{ path('product_index') }}" class="{{ route in ['product_index', 'product_show', 'product_edit'] ? 'is-active' }}">Produits</a>
+                            <a href="{{ path('product_new') }}" class="{{ route == 'product_new' ? 'is-active' }}">Nouveau produit</a>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a href="{{ path('admin_employee_index') }}" class="{{ route starts with 'admin_employee' ? 'is-active' }}">Employés</a>
+                            {% endif %}
+                        </nav>
 
-            {% block body %}{% endblock %}
-        </div>
+                        <div class="topbar-user">
+                            <span><strong>{{ app.user.fullName }}</strong>{% if is_granted('ROLE_ADMIN') %}, administrateur{% endif %}</span>
+                            <a href="{{ path('app_logout') }}">Déconnexion</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </header>
 
-        <!-- Bootstrap 5 JS Bundle (CDN) -->
+            <main class="container pb-5">
+                {{ include('_flashes.html.twig') }}
+                {% block body %}{% endblock %}
+            </main>
+        {% endblock %}
+
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         {% block javascripts %}{% endblock %}
     </body>

@@ -1,30 +1,31 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Administration - Gestion de Stock{% endblock %}
+{% block title %}Tableau de bord - Gestion de Stock{% endblock %}
 
 {% block body %}
-    <h2 class="mb-4">Tableau de bord</h2>
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Tableau de bord</h1>
+            <p class="page-lead">Bonjour {{ app.user.fullName }}.</p>
+        </div>
+    </div>
 
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h3 class="h5 text-muted">Produits en stock</h3>
-                    <p class="display-5 mb-3" data-count="products">{{ productCount }}</p>
-                    <a href="{{ path('product_index') }}" class="btn btn-primary">Gérer les produits</a>
-                    <a href="{{ path('product_new') }}" class="btn btn-outline-success">Nouveau produit</a>
-                </div>
+    <div class="tally">
+        <section class="tally-item">
+            <h2>Produits en stock</h2>
+            <p class="tally-figure" data-count="products">{{ productCount }}</p>
+            <div class="page-actions">
+                <a href="{{ path('product_index') }}" class="btn btn-primary">Voir les produits</a>
+                <a href="{{ path('product_new') }}" class="btn btn-outline-dark">Ajouter un produit</a>
             </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h3 class="h5 text-muted">Comptes utilisateurs</h3>
-                    <p class="display-5 mb-3" data-count="employees">{{ employeeCount }}</p>
-                    <a href="{{ path('admin_employee_index') }}" class="btn btn-primary">Gérer les employés</a>
-                    <a href="{{ path('admin_employee_new') }}" class="btn btn-outline-success">Nouvel employé</a>
-                </div>
+        </section>
+        <section class="tally-item">
+            <h2>Comptes utilisateurs</h2>
+            <p class="tally-figure" data-count="employees">{{ employeeCount }}</p>
+            <div class="page-actions">
+                <a href="{{ path('admin_employee_index') }}" class="btn btn-primary">Gérer les employés</a>
+                <a href="{{ path('admin_employee_new') }}" class="btn btn-outline-dark">Ajouter un employé</a>
             </div>
-        </div>
+        </section>
     </div>
 {% endblock %}

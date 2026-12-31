@@ -2,43 +2,48 @@
 
 {% block title %}Connexion - Gestion de Stock{% endblock %}
 
-{% block body %}
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow-sm mt-5">
-                <div class="card-body p-4">
-                    <h1 class="h3 mb-4 text-center">Connexion</h1>
+{% block page %}
+    <div class="login">
+        <section class="login-side">
+            <h1 class="login-word">Gestion<span>de stock</span></h1>
+            <p>Suivez les produits, les quantités et les prix de votre stock. Les comptes sont créés par l'administrateur.</p>
+        </section>
 
-                    {% if error %}
-                        <div class="alert alert-danger">
-                            {% if error.messageKey == 'Invalid credentials.' %}
-                                Identifiants invalides.
-                            {% else %}
-                                {{ error.messageKey|trans(error.messageData, 'security') }}
-                            {% endif %}
-                        </div>
-                    {% endif %}
+        <main class="login-main">
+            <div class="login-form">
+                <h2>Connexion</h2>
 
-                    <form method="post" action="{{ path('app_login') }}">
-                        <div class="mb-3">
-                            <label for="username" class="form-label">Email</label>
-                            <input type="email" id="username" name="_username" value="{{ last_username }}"
-                                   class="form-control" autocomplete="email" required autofocus>
-                        </div>
-                        <div class="mb-4">
-                            <label for="password" class="form-label">Mot de passe</label>
-                            <input type="password" id="password" name="_password"
-                                   class="form-control" autocomplete="current-password" required>
-                        </div>
+                {{ include('_flashes.html.twig') }}
 
-                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {% if error.messageKey == 'Invalid credentials.' %}
+                            Identifiants invalides.
+                        {% else %}
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        {% endif %}
+                    </div>
+                {% endif %}
 
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary">Se connecter</button>
-                        </div>
-                    </form>
-                </div>
+                <form method="post" action="{{ path('app_login') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Email</label>
+                        <input type="email" id="username" name="_username" value="{{ last_username }}"
+                               class="form-control" autocomplete="email" required autofocus>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" id="password" name="_password"
+                               class="form-control" autocomplete="current-password" required>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </div>
+                </form>
             </div>
-        </div>
+        </main>
     </div>
 {% endblock %}

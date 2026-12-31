@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un employé - Gestion de Stock{% endblock %}
+
+{% block body %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="mb-4">Modifier : {{ employee.fullName }}</h2>
+            {{ include('admin/employee/_form.html.twig') }}
+        </div>
+    </div>
+{% endblock %}

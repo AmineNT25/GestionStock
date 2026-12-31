@@ -1,0 +1,17 @@
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+    {{ form_errors(form) }}
+    <div class="row">
+        <div class="col-md-6">{{ form_row(form.fullName) }}</div>
+        <div class="col-md-6">{{ form_row(form.email) }}</div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">{{ form_row(form.plainPassword.first) }}</div>
+        <div class="col-md-6">{{ form_row(form.plainPassword.second) }}</div>
+    </div>
+    {{ form_row(form.admin) }}
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ path('admin_employee_index') }}" class="btn btn-outline-secondary">Annuler</a>
+    </div>
+{{ form_end(form) }}

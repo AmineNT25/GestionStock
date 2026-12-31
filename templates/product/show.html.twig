@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails - {{ product.name }} - Gestion de Stock{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Détails du produit</h2>
+            <p class="text-muted">Référence : <strong>{{ product.reference }}</strong></p>
+        </div>
+        <a href="{{ path('product_index') }}" class="btn btn-outline-secondary">← Retour à la liste</a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Nom du produit</label>
+                            <p>{{ product.name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Référence (SKU)</label>
+                            <p>{{ product.reference }}</p>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Quantité en stock</label>
+                            <p>
+                                {% if product.quantity <= 5 %}
+                                    <span class="badge bg-danger fs-6">{{ product.quantity }}</span>
+                                {% elseif product.quantity <= 15 %}
+                                    <span class="badge bg-warning fs-6">{{ product.quantity }}</span>
+                                {% else %}
+                                    <span class="badge bg-success fs-6">{{ product.quantity }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Prix</label>
+                            <p>{{ product.price }} DH</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Description</label>
+                        <p>{{ product.description ?: 'Aucune description' }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Créé le</label>
+                        <p>{{ product.createdAt ? product.createdAt|date('d/m/Y à H:i') : '-' }}</p>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ path('product_edit', { id: product.id }) }}" class="btn btn-primary">Modifier ce produit</a>
+                        <a href="{{ path('product_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

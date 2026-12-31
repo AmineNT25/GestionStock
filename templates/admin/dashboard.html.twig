@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Gestion de Stock{% endblock %}
+
+{% block body %}
+    <h2 class="mb-4">Tableau de bord</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h5 text-muted">Produits en stock</h3>
+                    <p class="display-5 mb-3" data-count="products">{{ productCount }}</p>
+                    <a href="{{ path('product_index') }}" class="btn btn-primary">Gérer les produits</a>
+                    <a href="{{ path('product_new') }}" class="btn btn-outline-success">Nouveau produit</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h5 text-muted">Comptes utilisateurs</h3>
+                    <p class="display-5 mb-3" data-count="employees">{{ employeeCount }}</p>
+                    <a href="{{ path('admin_employee_index') }}" class="btn btn-primary">Gérer les employés</a>
+                    <a href="{{ path('admin_employee_new') }}" class="btn btn-outline-success">Nouvel employé</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
